@@ -651,6 +651,8 @@ def markets_html(items: list) -> str:
 
 def cmd_html(commentary_path: str | None) -> None:
     rows, meta = build_all()
+    # group=相関 は相関調査用のデータ取得のみ。ページ（一覧・個別・決算）には出さない
+    rows = [r for r in rows if r.get("group") != "相関"]
     cm = {}
     if commentary_path and Path(commentary_path).exists():
         cm = json.loads(Path(commentary_path).read_text(encoding="utf-8"))
